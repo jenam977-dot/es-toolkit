@@ -14,6 +14,10 @@ describe('upperFirst', () => {
     expect(upperFirst('FRED')).toEqual('FRED');
   });
 
+  it('should uppercase an astral first character', () => {
+    expect(upperFirst('𐐨abc')).toEqual('𐐀abc');
+  });
+
   it('should work with an empty string', () => {
     expect(upperFirst('')).toEqual('');
   });

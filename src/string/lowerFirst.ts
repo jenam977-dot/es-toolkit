@@ -10,5 +10,9 @@
  * const convertedStr3 = lowerFirst('FRED') // returns 'fRED'
  */
 export function lowerFirst(str: string): string {
-  return str.substring(0, 1).toLowerCase() + str.substring(1);
+  if (str.length === 0) {
+    return str;
+  }
+  const first = String.fromCodePoint(str.codePointAt(0) as number);
+  return first.toLowerCase() + str.slice(first.length);
 }

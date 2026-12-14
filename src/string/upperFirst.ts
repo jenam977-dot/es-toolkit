@@ -10,5 +10,11 @@
  * const convertedStr3 = upperFirst('FRED') // returns 'FRED'
  */
 export function upperFirst(str: string): string {
-  return str.substring(0, 1).toUpperCase() + str.substring(1);
+  if (str.length === 0) {
+    return str;
+  }
+  // The first character may be an astral code point (a surrogate pair),
+  // so it cannot be taken as a single UTF-16 code unit.
+  const first = String.fromCodePoint(str.codePointAt(0) as number);
+  return first.toUpperCase() + str.slice(first.length);
 }

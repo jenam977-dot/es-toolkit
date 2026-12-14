@@ -26,6 +26,10 @@ describe('capitalize', () => {
     expect(capitalize('Fred')).toEqual('Fred');
   });
 
+  it('should capitalize an astral first character', () => {
+    expect(capitalize('𐐨ABC')).toEqual('𐐀abc');
+  });
+
   it('should work with an empty string', () => {
     expect(capitalize('')).toEqual('');
   });

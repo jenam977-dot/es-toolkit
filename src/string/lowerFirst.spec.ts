@@ -14,6 +14,10 @@ describe('lowerFirst', () => {
     expect(lowerFirst('FRED')).toEqual('fRED');
   });
 
+  it('should lowercase an astral first character', () => {
+    expect(lowerFirst('𐐀abc')).toEqual('𐐨abc');
+  });
+
   it('should work with an empty string', () => {
     expect(lowerFirst('')).toEqual('');
   });
